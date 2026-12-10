@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Settings — PSYRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="page-main">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <!-- Profile Summary & Edit -->
+      <section class="grid-2" style="align-items:start;">
+        <div class="card">
+          <span class="section-eyebrow">Account Details</span>
+          <h1>Profile &amp; Settings</h1>
+          <div id="profileStats" class="soft-panel" style="margin-bottom:1.15rem;">Loading account overview...</div>
+          <div id="profileAlert" class="alert hidden"></div>
+
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="profileFullName">Display Name</label>
+              <input class="form-control" type="text" id="profileFullName" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profileEmail">Email Address</label>
+              <input class="form-control" type="email" id="profileEmail" required />
+            </div>
+            <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+          </form>
+        </div>
+
+        <!-- Preferences -->
+        <div class="card">
+          <span class="section-eyebrow">Appearance &amp; Wellness Defaults</span>
+          <h2>Preferences</h2>
+          <div id="prefsAlert" class="alert hidden"></div>
+
+          <form id="preferencesForm">
+            <div class="form-group">
+              <label class="form-label" for="prefTheme">Theme Mode</label>
+              <select class="form-control" id="prefTheme">
+                <option value="light">Light Mode (Warm Cream)</option>
+                <option value="dark">Dark Mode (Warm Espresso)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prefMusic">Preferred Music Mood</label>
+              <select class="form-control" id="prefMusic">
+                <option value="HAPPY_UPLIFTING">Happy and Uplifting</option>
+                <option value="RELAXING">Relaxing</option>
+                <option value="STRESS_RELIEF">Stress Relief</option>
+                <option value="FOCUS_CONCENTRATION">Focus and Concentration</option>
+                <option value="COMFORT_PEACEFUL">Comfort and Peaceful Music</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="activity-item" style="margin-bottom:0.55rem;">
+                <input type="checkbox" id="prefAllowContext" />
+                <span>Allow PSYRA AI to use my latest check-in mood as gentle context</span>
+              </label>
+              <label class="activity-item">
+                <input type="checkbox" id="prefAllowHistory" />
+                <span>Save AI companion chat history to my account by default</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="savePrefsBtn">Save Preferences</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Password & Account Actions -->
+      <section class="grid-2" style="align-items:start;">
+        <div class="card">
+          <span class="section-eyebrow">Security</span>
+          <h2>Change Password</h2>
+          <div id="passwordAlert" class="alert hidden"></div>
+          <form id="passwordForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="currentPassword">Current Password</label>
+              <input class="form-control" type="password" id="currentPassword" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">New Password</label>
+              <input class="form-control" type="password" id="newPassword" required />
+              <div class="form-hint">8+ characters with uppercase, lowercase, and a number.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+              <input class="form-control" type="password" id="confirmNewPassword" required />
+            </div>
+            <button type="submit" class="btn btn-secondary" id="changePasswordBtn">Update Password</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="section-eyebrow">Session &amp; Danger Zone</span>
+          <h2>Account Controls</h2>
+          <p>Sign out of your current session or permanently remove your PSYRA account and all stored records.</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+            <button type="button" class="btn btn-secondary" id="profileLogoutBtn">Log Out</button>
+            <button type="button" class="btn btn-danger" id="openDeleteModalBtn">Delete Account</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="deleteAccountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="card modal-card" style="max-width:460px;">
+      <h2 id="deleteModalTitle">Delete your PSYRA account?</h2>
+      <p>This permanently deletes your profile, assessments, journal entries, preferences, and saved chats. This action cannot be undone.</p>
+      <div id="deleteAlert" class="alert alert-error hidden"></div>
+      <form id="deleteAccountForm">
+        <div class="form-group">
+          <label class="form-label" for="deleteConfirmPassword">Enter your password to confirm</label>
+          <input class="form-control" type="password" id="deleteConfirmPassword" required />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn btn-ghost" id="cancelDeleteBtn">Cancel</button>
+          <button type="submit" class="btn btn-danger" id="confirmDeleteBtn">Permanently Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="appFooter"></footer>
+
+  <script src="/js/mascot.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

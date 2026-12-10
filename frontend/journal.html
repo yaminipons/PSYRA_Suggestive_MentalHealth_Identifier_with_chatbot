@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Journal — PSYRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/psyra-mascot.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="page-main">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <!-- Prompts + Composer -->
+      <section class="grid-2" style="align-items:start;">
+        <div class="card">
+          <span class="section-eyebrow">Private Reflection</span>
+          <h1 id="journalFormTitle">New Journal Entry</h1>
+          <p class="form-hint" style="margin-bottom:1rem;">
+            Your journal entries are saved securely to your account and are never shared with Grok AI.
+          </p>
+
+          <div id="journalError" class="alert alert-error hidden"></div>
+
+          <form id="journalForm" novalidate>
+            <input type="hidden" id="editingJournalId" value="" />
+            <div class="form-group">
+              <label class="form-label" for="journalTitle">Entry Title</label>
+              <input class="form-control" type="text" id="journalTitle" maxlength="200" placeholder="A quiet thought from today..." required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="journalContent">Your Reflection</label>
+              <textarea class="form-control" id="journalContent" rows="6" maxlength="15000" placeholder="Write freely without judgment..." required></textarea>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="saveJournalBtn">Save Entry</button>
+              <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="section-eyebrow">Gentle Writing Prompts</span>
+          <h2>Not sure where to start?</h2>
+          <p>Click any prompt below to use it as your entry title.</p>
+          <div id="journalPromptsList" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+        </div>
+      </section>
+
+      <!-- History & Filters -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:end; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+          <div>
+            <h2 style="margin:0;">Your Journal History</h2>
+            <p class="form-hint" style="margin:0.2rem 0 0;">Filter by date or sort chronologically.</p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:end;">
+            <div>
+              <label class="form-label" for="filterFrom" style="font-size:0.8rem;">From</label>
+              <input class="form-control" type="date" id="filterFrom" style="padding:0.45rem 0.65rem;" />
+            </div>
+            <div>
+              <label class="form-label" for="filterTo" style="font-size:0.8rem;">To</label>
+              <input class="form-control" type="date" id="filterTo" style="padding:0.45rem 0.65rem;" />
+            </div>
+            <div>
+              <label class="form-label" for="sortOrder" style="font-size:0.8rem;">Sort</label>
+              <select class="form-control" id="sortOrder" style="padding:0.45rem 0.65rem;">
+                <option value="desc">Newest First</option>
+                <option value="asc">Oldest First</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="applyFilterBtn">Filter</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearFilterBtn">Reset</button>
+          </div>
+        </div>
+
+        <div id="journalEntriesList" class="timeline">
+          <p>Loading journal entries...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="appFooter"></footer>
+
+  <script src="js/mascot.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

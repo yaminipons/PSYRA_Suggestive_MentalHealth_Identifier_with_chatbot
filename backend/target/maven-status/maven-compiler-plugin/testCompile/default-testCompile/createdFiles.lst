@@ -1,0 +1,4 @@
+com\psyra\service\GrokServiceTest.class
+com\psyra\service\AssessmentScoringServiceTest.class
+com\psyra\controller\PsyraIntegrationTest.class
+com\psyra\repository\PsyraRepositoryTest.class

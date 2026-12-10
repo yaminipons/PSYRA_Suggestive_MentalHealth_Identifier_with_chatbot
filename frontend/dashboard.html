@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results Dashboard — PSYRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/psyra-mascot.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="page-main">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <!-- Greeting & Latest Result -->
+      <section class="card" id="resultHeroCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+          <div style="flex:1; min-width:260px;">
+            <span class="section-eyebrow">Emotional Wellness Dashboard</span>
+            <h1 id="greetingHeading">Hello!</h1>
+            <div id="latestResultBody">
+              <p>Loading your latest check-in...</p>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div id="dashboardMascot"></div>
+            <div style="margin-top:0.75rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+              <a href="assessment.html" class="btn btn-primary btn-sm" id="retakeBtn">Retake Assessment</a>
+              <a href="chat.html" class="btn btn-secondary btn-sm">Talk to PSYRA AI</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personalized Recommendations -->
+      <section class="card hidden" id="recommendationsCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <div>
+            <h2>Personalized Wellness Activities</h2>
+            <p style="margin:0;">Select the activities you'd like to focus on today and save your preferences.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="saveActivitiesBtn">Save Chosen Activities</button>
+        </div>
+        <div class="grid-2" id="activitiesGrid"></div>
+      </section>
+
+      <!-- Quick Access Modules -->
+      <section>
+        <h2 style="margin-bottom:1rem;">Explore PSYRA Tools</h2>
+        <div class="grid-4">
+          <a href="chat.html" class="card card-interactive">
+            <span class="pill pill-lavender">AI Companion</span>
+            <h3 style="margin-top:0.7rem;">Chat with PSYRA</h3>
+            <p style="margin:0;">Compassionate, non-judgmental conversation powered by Grok AI.</p>
+          </a>
+          <a href="music.html" class="card card-interactive">
+            <span class="pill pill-peach">Music</span>
+            <h3 style="margin-top:0.7rem;">Mood Playlists</h3>
+            <p style="margin:0;">Curated Spotify &amp; YouTube playlists matched to your mood.</p>
+          </a>
+          <a href="doodle.html" class="card card-interactive">
+            <span class="pill pill-green">Creative</span>
+            <h3 style="margin-top:0.7rem;">Doodle Board</h3>
+            <p style="margin:0;">Express feelings freely on a calm digital drawing canvas.</p>
+          </a>
+          <a href="journal.html" class="card card-interactive">
+            <span class="pill pill-pink">Private Space</span>
+            <h3 style="margin-top:0.7rem;">Personal Journal</h3>
+            <p style="margin:0;">Reflect privately with gentle prompts and date filters.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Assessment History -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <h2 style="margin:0;">Recent Check-In History</h2>
+          <a href="history.html" class="btn btn-ghost btn-sm">View Full History</a>
+        </div>
+        <div id="recentHistoryList" class="timeline">
+          <p>Loading recent check-ins...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="appFooter"></footer>
+
+  <script src="js/mascot.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

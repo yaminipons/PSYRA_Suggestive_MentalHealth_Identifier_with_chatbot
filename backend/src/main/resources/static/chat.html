@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSYRA AI Companion — PSYRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="page-main">
+    <div class="container chat-layout">
+      <!-- Sidebar: Mascot, Consent & Saved Sessions -->
+      <aside class="chat-sidebar">
+        <div class="card" style="text-align:center;">
+          <div id="chatSidebarMascot"></div>
+          <h2 style="font-size:1.15rem; margin-top:0.35rem;">PSYRA AI Companion</h2>
+          <p style="font-size:0.86rem; margin-bottom:0.75rem;">
+            Compassionate emotional support powered by Grok AI through our secure backend.
+          </p>
+          <div id="grokStatusBadge" class="pill pill-lavender">Checking AI status...</div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;">Privacy &amp; Consent</h3>
+          <label class="activity-item" style="margin-bottom:0.6rem; font-size:0.85rem;">
+            <input type="checkbox" id="shareContextToggle" />
+            <span>Share my latest emotional check-in mood with PSYRA</span>
+          </label>
+          <label class="activity-item" style="font-size:0.85rem;">
+            <input type="checkbox" id="saveHistoryToggle" />
+            <span>Save chat history to my account</span>
+          </label>
+          <p class="form-hint" style="margin-top:0.6rem; margin-bottom:0;">
+            Journal entries are never sent to Grok. AI conversations are not guaranteed absolute confidentiality.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <h3 style="font-size:1rem; margin:0;">Saved Chats</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="newConversationBtn">+ New</button>
+          </div>
+          <div id="savedSessionsList" style="display:flex; flex-direction:column; gap:0.45rem;">
+            <p class="form-hint" style="margin:0;">Enable "Save chat history" to store sessions.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Window -->
+      <section class="card chat-window">
+        <div class="chat-header">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span id="chatHeaderMascot"></span>
+            <div>
+              <strong style="display:block;">PSYRA — Holding Space For You</strong>
+              <span class="form-hint" style="margin:0;" id="chatHeaderSubtitle">Non-judgmental wellness companion</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="clearChatBtn">Clear Conversation</button>
+          </div>
+        </div>
+
+        <div id="chatConfigAlert" class="alert alert-warning hidden" style="margin:0.75rem 1.25rem 0;"></div>
+        <div id="crisisAlertBanner" class="alert alert-error hidden" style="margin:0.75rem 1.25rem 0;">
+          <strong>Immediate Support Available:</strong> If you are in immediate danger, please call local emergency services (911 / 112 / 999) or reach out to a crisis helpline (988 in US/Canada, 14416 in India, or findahelpline.com).
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="chat-prompts" id="suggestedPrompts">
+          <button type="button" class="prompt-chip">I want to talk about my day.</button>
+          <button type="button" class="prompt-chip">I am feeling stressed.</button>
+          <button type="button" class="prompt-chip">Can you suggest something relaxing?</button>
+          <button type="button" class="prompt-chip">Help me organize my thoughts.</button>
+          <button type="button" class="prompt-chip">Give me a journal prompt.</button>
+          <button type="button" class="prompt-chip">Can we try a breathing exercise?</button>
+        </div>
+
+        <form class="chat-input-bar" id="chatForm">
+          <textarea
+            class="form-control"
+            id="chatInput"
+            placeholder="Share what's on your mind... (Press Enter to send, Shift+Enter for new line)"
+            maxlength="2000"
+            rows="1"
+          ></textarea>
+          <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="appFooter"></footer>
+
+  <script src="/js/mascot.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

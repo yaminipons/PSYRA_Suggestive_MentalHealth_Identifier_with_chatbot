@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSYRA — The Chatbot That Holds Space for Every Emotion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/psyra-mascot.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" id="navBrandMascot"></span>
+        <span>PSYRA</span>
+      </a>
+      <nav class="nav-links" id="landingNavLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#why-psyra" class="nav-link">Why PSYRA</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle></button>
+        <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginLink">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterLink">Get Started</a>
+        <button type="button" class="mobile-menu-btn" id="landingMenuBtn" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-eyebrow">Psychological Relief Assistant</span>
+          <h1 class="hero-title">PSYRA</h1>
+          <p class="hero-tagline">"The Chatbot That Holds Space for Every Emotion"</p>
+          <p class="hero-subtitle">
+            A gentle space to understand your emotions, express yourself, and discover little ways to care for your well-being.
+          </p>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="heroGetStartedBtn">Get Started</button>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+          </div>
+          <p class="form-hint" style="margin-top:1.1rem;">
+            Private personal space • Five-question check-in • Powered by xAI Grok companion
+          </p>
+        </div>
+        <div class="hero-mascot-wrap">
+          <div class="mascot-aura" id="heroMascot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About PSYRA -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About PSYRA</span>
+          <h2>A warm digital companion for everyday emotional reflection</h2>
+          <p>
+            Life moves fast, and feelings can be layered. PSYRA invites you to pause, check in with yourself,
+            and explore supportive activities—without judgment, pressure, or clinical labels.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-interactive">
+            <div class="pill pill-peach" style="margin-bottom:0.85rem;">Gentle Check-Ins</div>
+            <h3>Pause &amp; Reflect</h3>
+            <p>Take a quick five-question check-in anytime to put words to your energy, calmness, connection, and mood.</p>
+          </div>
+          <div class="card card-interactive">
+            <div class="pill pill-lavender" style="margin-bottom:0.85rem;">Empathetic AI</div>
+            <h3>Holds Space With You</h3>
+            <p>Chat with the PSYRA AI Companion for non-judgmental listening, grounding exercises, and thoughtful prompts.</p>
+          </div>
+          <div class="card card-interactive">
+            <div class="pill pill-green" style="margin-bottom:0.85rem;">Creative Relief</div>
+            <h3>Express Your Way</h3>
+            <p>Unwind through private journaling, soothing music playlists, or a calming interactive doodle canvas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How PSYRA Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How PSYRA Works</span>
+          <h2>Simple steps toward a calmer moment</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="pill pill-peach">Step 1</span>
+            <h3 style="margin-top:0.75rem;">Create Your Space</h3>
+            <p>Register securely with BCrypt-protected authentication and customize your light or dark theme.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-lavender">Step 2</span>
+            <h3 style="margin-top:0.75rem;">5-Question Check-In</h3>
+            <p>Answer five gentle multiple-choice questions one at a time about your energy, calm, and mood.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">Step 3</span>
+            <h3 style="margin-top:0.75rem;">Personal Dashboard</h3>
+            <p>See your suggested emotional category, supportive encouragement, and tailored self-care activities.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-pink">Step 4</span>
+            <h3 style="margin-top:0.75rem;">Reflect &amp; Unwind</h3>
+            <p>Talk with PSYRA AI, listen to mood-matched playlists, doodle freely, or write in your private journal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Main Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Main Features</span>
+          <h2>Everything designed for mindful self-care</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card card-interactive">
+            <h3>1. Emotional Assessment</h3>
+            <p>A 5-question guided check-in with transparent Java scoring across Happy, Neutral, Stressed, and Low states.</p>
+          </div>
+          <div class="card card-interactive">
+            <h3>2. Grok AI Companion</h3>
+            <p>Warm, natural wellness conversations powered securely through our Spring Boot backend and xAI Grok API.</p>
+          </div>
+          <div class="card card-interactive">
+            <h3>3. Music Recommendations</h3>
+            <p>Curated playlists across 5 moods with direct Spotify and YouTube links matched to your latest check-in.</p>
+          </div>
+          <div class="card card-interactive">
+            <h3>4. Interactive Doodle Board</h3>
+            <p>HTML5 drawing studio with color swatches, brush sizes, eraser, undo history, and PNG download.</p>
+          </div>
+          <div class="card card-interactive">
+            <h3>5. Personal Journal</h3>
+            <p>Private CRUD journal with friendly prompts, date filtering, and strict user-only access control.</p>
+          </div>
+          <div class="card card-interactive">
+            <h3>6. Assessment History</h3>
+            <p>Chronological timeline with category filtering and detailed breakdowns of past reflections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Emotional Wellness Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Emotional Wellness Categories</span>
+          <h2>Every emotion has a place here</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="pill pill-happy">☀️ Happy</span>
+            <p style="margin-top:0.75rem;">Celebrate bright moments with uplifting music, gratitude journaling, and creative doodling.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-neutral">🌿 Neutral</span>
+            <p style="margin-top:0.75rem;">Stay grounded with mindfulness, gentle reflection prompts, and relaxing instrumental sounds.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-stressed">🌊 Stressed</span>
+            <p style="margin-top:0.75rem;">Ease overload through guided breathing, calming music, short breaks, and thought-dumping.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-low">🌙 Low</span>
+            <p style="margin-top:0.75rem;">Lean into gentle self-care, comforting playlists, tiny achievable steps, and a supportive chat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose PSYRA -->
+    <section class="section" id="why-psyra">
+      <div class="container">
+        <div class="card" style="padding:2.25rem;">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span class="section-eyebrow">Why Choose PSYRA</span>
+              <h2>Built with privacy, empathy, and clarity at heart</h2>
+              <p>
+                Your journal entries are never shared with the AI companion, and sharing your latest emotional check-in
+                with PSYRA AI is always optional and consent-based.
+              </p>
+              <a href="register.html" class="btn btn-primary" id="bottomCtaBtn">Start Your Check-In</a>
+            </div>
+            <div class="soft-panel">
+              <ul style="margin:0; padding-left:1.2rem; color:var(--text-secondary); display:grid; gap:0.55rem;">
+                <li>BCrypt-hashed passwords and user-isolated MySQL records</li>
+                <li>Consent toggles for AI mood context &amp; chat history saving</li>
+                <li>Backend crisis safety checks with helpful helpline resources</li>
+                <li>Comfortable light &amp; dark modes across desktop and mobile</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PSYRA — Psychological Relief Assistant</strong>
+        <p class="disclaimer-note" style="margin-top:0.4rem;">
+          Disclaimer: PSYRA is a mental-wellness and self-reflection companion. It is not a doctor, therapist,
+          clinical diagnostic tool, or substitute for professional medical or mental health care.
+          If you are experiencing a crisis, please contact local emergency services or a trusted crisis helpline immediately.
+        </p>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem;">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="login.html">Log In</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mascot.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

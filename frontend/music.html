@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Recommendations — PSYRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/psyra-mascot.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="page-main">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <section class="card">
+        <span class="section-eyebrow">Sound &amp; Mood Support</span>
+        <h1>Music Recommendations</h1>
+        <p id="musicMoodNote" style="margin-bottom:1rem;">
+          Explore curated playlists across five emotional moods. Links open safely on Spotify or YouTube in a new tab.
+        </p>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" id="musicFilterTabs">
+          <button type="button" class="btn btn-primary btn-sm" data-cat="ALL">All Moods</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="HAPPY_UPLIFTING">Happy &amp; Uplifting</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="RELAXING">Relaxing</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="STRESS_RELIEF">Stress Relief</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="FOCUS_CONCENTRATION">Focus &amp; Concentration</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-cat="COMFORT_PEACEFUL">Comfort &amp; Peaceful</button>
+        </div>
+      </section>
+
+      <section class="grid-2" id="musicCardsGrid">
+        <div class="card"><p>Loading music recommendations...</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="appFooter"></footer>
+
+  <script src="js/mascot.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>
